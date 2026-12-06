@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mauro BBQ e Eventos: churrasco e comida afetiva para eventos em todo o Brasil e no exterior.">
+<style>html{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Mauro BBQ e Eventos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: hero de brasa em coluna única, faixa de história, serviços em grade, cidades em tipografia grande, formulário de orçamento ao lado dos contatos. */
+:root {
+  --bg: #FBF8F6;
+  --surface: #FFFFFF;
+  --fg: #231815;
+  --muted: #6B5B54;
+  --line: #E6DCD6;
+  --ember: #B8321A;
+  --ember-fg: #FFFFFF;
+  --wood: #7A4A2B;
+  --hero-bg: #1E1411;
+  --hero-fg: #FBF1EA;
+  --hero-muted: #D2BDB1;
+  --hero-accent: #FF7A4D;
+  --font-display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171110; --surface: #221917; --fg: #F6EBE4; --muted: #BBA79C; --line: #3A2C27;
+    --ember: #FF7A4D; --ember-fg: #1E1411; --wood: #D9A273; --hero-bg: #0F0A09;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #171110; --surface: #221917; --fg: #F6EBE4; --muted: #BBA79C; --line: #3A2C27;
+  --ember: #FF7A4D; --ember-fg: #1E1411; --wood: #D9A273; --hero-bg: #0F0A09;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ember); }
+
+/* Topo */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+.brand { display: inline-flex; text-decoration: none; }
+.logo-plate { background: #FBF1EA; border-radius: 10px; display: grid; place-items: center; padding: 10px; }
+.logo-plate img { display: block; height: auto; max-width: 100%; }
+.logo-plate.sm { padding: 5px 8px; border-radius: 8px; }
+.logo-plate.sm img { width: 40px; }
+.logo-plate.big { padding: 24px; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.logo-plate.mid { padding: 18px; max-width: 260px; }
+.top nav { display: flex; gap: 22px; }
+.top nav a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--hero-muted); }
+.top nav a:hover { color: var(--hero-fg); }
+
+/* Hero */
+.hero { background:
+  radial-gradient(ellipse 60% 70% at 85% 110%, rgba(255,122,77,.38), transparent 70%),
+  radial-gradient(ellipse 40% 50% at 100% 100%, rgba(184,50,26,.5), transparent 70%),
+  var(--hero-bg);
+  color: var(--hero-fg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px); }
+.hero-grid { padding-block: 40px 72px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 48px; align-items: center; }
+.hero-text { display: grid; gap: 28px; max-width: 640px; min-width: 0; }
+.hero-logo { justify-self: center; width: min(100%, 340px); }
+.hero h1 { font-size: clamp(2.6rem, 8vw, 5rem); font-weight: 800; letter-spacing: -.03em; }
+.hero h1 em { font-style: normal; color: var(--hero-accent); }
+.hero p.lead { font-size: 1.15rem; color: var(--hero-muted); max-width: 52ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 6px; font-weight: 700; font-size: 16px; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-family: var(--font-body); }
+.btn-main { background: var(--hero-accent); color: #1E1411; }
+.btn-main:hover { background: #FF9068; }
+.btn-ghost { border-color: rgba(251,241,234,.4); color: var(--hero-fg); }
+.btn-ghost:hover { border-color: var(--hero-fg); }
+.cities-strip { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--hero-muted); }
+.cities-strip b { color: var(--hero-fg); font-weight: 500; }
+
+/* Seções */
+section { padding-block: 72px; }
+.sec-head { display: grid; gap: 12px; margin-bottom: 36px; max-width: 640px; }
+.sec-head h2 { font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -.02em; }
+
+.story { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; }
+.story .text { display: grid; gap: 18px; }
+.story .text p { color: var(--muted); max-width: 60ch; }
+.motto { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.motto div { padding: 20px 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: clamp(1.4rem, 3.4vw, 2rem); font-weight: 700; letter-spacing: -.01em; }
+.motto div span { color: var(--ember); }
+
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+.card { border: 1px solid var(--line); background: var(--bg); padding: 24px; border-radius: 6px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.3rem; font-weight: 700; }
+.card p { color: var(--muted); font-size: 16px; }
+
+.city-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.city-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: clamp(1.6rem, 5vw, 2.6rem); font-weight: 700; letter-spacing: -.02em; }
+.city-list li small { font-family: var(--font-body); font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; text-align: right; }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; counter-reset: s; list-style: none; margin: 0; padding: 0; }
+.steps li { counter-increment: s; display: grid; gap: 8px; border-top: 3px solid var(--ember); padding-top: 14px; }
+.steps li::before { content: "Passo " counter(s); font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.steps h3 { font-size: 1.25rem; font-weight: 700; }
+.steps p { color: var(--muted); font-size: 16px; }
+
+/* Contato */
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.contact-h { font-size: 1.5rem; font-weight: 800; margin-bottom: 16px; }
+.channels { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.ch { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.ch .k { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); grid-column: 1 / -1; }
+.ch .v { font-size: 1.15rem; font-weight: 500; overflow-wrap: anywhere; user-select: all; }
+.ch a.v { text-decoration: none; }
+.copy { font: inherit; font-size: 14px; font-weight: 700; background: none; border: 1px solid var(--line); color: var(--fg); padding: 8px 14px; border-radius: 6px; cursor: pointer; min-height: 40px; }
+.copy:hover { border-color: var(--ember); color: var(--ember); }
+.note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+
+form.quote { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 28px; display: grid; gap: 16px; min-width: 0; }
+form.quote h3 { font-size: 1.5rem; font-weight: 800; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 14px; font-weight: 700; }
+.field input, .field select { font: inherit; font-size: 16px; min-height: 46px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); width: 100%; min-width: 0; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.btn-send { background: var(--ember); color: var(--ember-fg); width: 100%; }
+.btn-send:hover { filter: brightness(1.08); }
+
+footer { background: var(--hero-bg); color: var(--hero-muted); padding-block: 36px; font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+footer strong { color: var(--hero-fg); }
+
+
+
+/* Cardápio */
+.modes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 28px; }
+.modes-k { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.mode { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; padding: 8px 18px; border: 2px solid var(--ember); color: var(--ember); border-radius: 6px; }
+.menu { columns: 3 280px; column-gap: 20px; }
+.mb { break-inside: avoid; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 22px; margin-bottom: 20px; }
+.mb h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: 8px; color: var(--ember); }
+.mb h4 { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 18px 0 2px; font-family: var(--font-body); }
+.mi { list-style: none; margin: 0; padding: 0; }
+.mi li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.mi li:last-child { border-bottom: 0; }
+
+/* Álbum */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.chip { font: inherit; font-size: 15px; font-weight: 500; min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.chip:hover { border-color: var(--ember); }
+.chip[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--ember-fg); font-weight: 700; }
+.album { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.ph { margin: 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.ph[hidden] { display: none; }
+.ph-btn { display: block; padding: 0; border: 0; background: var(--line); border-radius: 6px; overflow: hidden; cursor: zoom-in; aspect-ratio: 4 / 5; width: 100%; }
+.ph-btn img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.ph-btn:hover img { transform: scale(1.04); }
+.ph figcaption { font-size: 14px; color: var(--muted); line-height: 1.35; }
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(12,8,7,.94); display: grid; grid-template-rows: 1fr auto; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.lb[hidden] { display: none; }
+.lb-stage { min-height: 0; display: grid; place-items: center; }
+.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
+.lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; color: #F2E6DE; font-size: 15px; }
+.lb-bar .cap { flex: 1; min-width: 0; }
+.lb-btn { font: inherit; font-weight: 700; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid rgba(242,230,222,.35); background: transparent; color: #F2E6DE; cursor: pointer; }
+.lb-btn:hover { border-color: #FF7A4D; color: #FF7A4D; }
+.lb-close { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); background: rgba(12,8,7,.7); }
+
+@media (max-width: 760px) {
+  .top nav { display: none; }
+  .story, .contact { grid-template-columns: 1fr; gap: 32px; }
+  form.quote { order: -1; }
+  section { padding-block: 52px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; padding-block: 24px 52px; }
+  .hero-logo { order: -1; width: 190px; justify-self: start; }
+  .logo-plate.big { padding: 14px; }
+  .row2 { grid-template-columns: 1fr; }
+  .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#inicio" aria-label="Mauro BBQ, início"><span class="logo-plate sm"><img src="logo.png" width="40" height="51" alt="Logo Mauro BBQ"></span></a>
+      <nav aria-label="Principal">
+        <a href="#historia">Nossa história</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#album">Álbum</a>
+        <a href="#cidades">Onde atendemos</a>
+        <a href="#contato">Pedidos e orçamentos</a>
+      </nav>
+    </div>
+    <div class="hero-grid" id="inicio">
+      <div class="hero-text">
+        <span class="label" style="color:var(--hero-accent)">Mauro BBQ e Eventos</span>
+        <h1>Carne de qualidade, comida <em>afetiva</em> e clientes que viram amigos.</h1>
+        <p class="lead">Levamos o churrasco e a comida com carinho para o seu evento, em qualquer lugar do Brasil e também fora do país.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="https://wa.me/5564981129564?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20para%20um%20evento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+          <a class="btn btn-ghost" href="#contato">Orçamento e contatos</a>
+        </div>
+        <div class="cities-strip" aria-label="Alcance">
+          <b>Brasil todo</b><b>Eventos no exterior</b>
+        </div>
+      </div>
+      <div class="hero-logo logo-plate big"><img src="logo.png" width="506" height="640" alt="Logo Mauro BBQ, chamas sobre o nome em letras pretas"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="historia">
+    <div class="wrap story">
+      <div class="text">
+        <span class="label">Nossa história</span>
+        <h2 style="font-size:clamp(1.9rem,5vw,2.8rem);font-weight:800;letter-spacing:-.02em">A Mauro BBQ nasceu de um sonho.</h2>
+        <p>Começamos trabalhando em uma empresa de eventos que queria ser a melhor da cidade. Por anos estivemos à frente dela e, nesse caminho, percebemos que queríamos seguir no mesmo segmento, do nosso jeito.</p>
+        <p>Foi assim que surgiu a Mauro BBQ: um trabalho feito com ingredientes bons, comida que lembra afeto e atendimento de quem se importa com cada convidado.</p>
+      </div>
+      <div style="display:grid;gap:24px;min-width:0">
+        <div class="logo-plate mid"><img src="logo.png" width="506" height="640" alt="Logo Mauro BBQ" style="width:100%;max-width:200px"></div>
+        <div class="motto" aria-label="Nosso lema">
+          <div><span>Carnes</span> de qualidade</div>
+          <div><span>Comidas</span> afetivas</div>
+          <div><span>Clientes</span> que viram amigos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Serviços</span>
+        <h2>Para cada tipo de evento, um churrasco sob medida.</h2>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Aniversários e festas</h3><p>Do encontro em família à comemoração grande, com o cardápio combinado com você.</p></div>
+        <div class="card"><h3>Casamentos e formaturas</h3><p>Comida de qualidade para um dia que precisa sair como foi sonhado.</p></div>
+        <div class="card"><h3>Eventos corporativos</h3><p>Confraternizações e encontros de equipe com atendimento organizado.</p></div>
+        <div class="card"><h3>Churrasco em casa ou chácara</h3><p>A gente leva o churrasco, você aproveita a companhia dos convidados.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cardapio" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Cardápio</span>
+        <h2>Do fogo de chão à sobremesa.</h2>
+        <p style="color:var(--muted)">Monte o seu evento com os itens abaixo. Combinamos o cardápio com você.</p>
+      </div>
+      <div class="modes" aria-label="Como assamos">
+        <span class="modes-k">Como assamos</span>
+        <span class="mode">Roda gigante</span><span class="mode">Varal</span><span class="mode">Parrilla</span>
+      </div>
+      <div class="menu">
+        <div class="mb "><h3>Fogo de chão</h3><ul class="mi"><li>Costela janela</li><li>Leitoa à pururuca</li><li>Salmão defumado</li><li>Frango defumado</li><li>Jacaré defumado</li><li>Carneiro ao hortelã</li></ul></div>
+        <div class="mb "><h3>Carnes e legumes</h3><ul class="mi"><li>Picanha</li><li>Ancho</li><li>Chorizo</li><li>Carnes suínas</li><li>Tulipa na mostarda</li><li>Cupim</li><li>Fraldinha</li><li>Brisket</li></ul></div>
+        <div class="mb tall"><h3>Entradinhas</h3><ul class="mi"><li>Choripan</li><li>Pão de alho</li><li>Queijo coalho e mel</li><li>Pelotinha</li><li>Mandioca cozida</li><li>Bolinho de arroz</li><li>Tábuas de frios</li><li>Salamearia</li><li>Queijos finos</li><li>Massas de quibe</li><li>Patês variados</li><li>Escabeches bovinos e legumes</li><li>Burratas</li><li>Torresmo</li><li>Calabresa acebolada</li><li>Batata frita</li><li>Linguicinha suína apimentada</li><li>Antepastos e geleias</li><li>Hambúrguer BBQ</li></ul></div>
+        <div class="mb"><h3>Cardápio principal</h3>
+          <h4>Arrozes</h4><ul class="mi"><li>Arroz branco</li><li>Arroz biro-biro</li><li>Arroz de brócolis</li><li>Arroz carreteiro</li></ul>
+          <h4>Feijões</h4><ul class="mi"><li>Feijão tropeiro</li><li>Tutu de forno</li><li>Feijão gordo</li></ul>
+          <h4>Saladas</h4><ul class="mi"><li>Salada de folhas</li><li>Salada tropical</li><li>Salada de tomate seco e croutons</li><li>Salpicão</li><li>Macarronese</li></ul>
+          <h4>Pratos quentes</h4><ul class="mi"><li>Pernil ao molho assado no forno</li><li>Coxa e sobrecoxa assada ao forno</li><li>Filé à parmegiana (bovino e frango)</li><li>Filé ao molho madeira</li><li>Filé à gorgonzola</li><li>Lombo recheado</li><li>Frango desossado recheado</li></ul>
+        </div>
+        <div class="mb "><h3>Sobremesas</h3><ul class="mi"><li>Panqueca de doce de leite com sorvete de creme</li><li>Banana assada com Nutella e sorvete de creme</li></ul></div>
+      </div>
+      <div class="actions" style="margin-top:32px">
+        <a class="btn btn-send" style="width:auto" href="https://wa.me/5564981129564?text=Ol%C3%A1%2C%20vi%20o%20card%C3%A1pio%20no%20site%20e%20quero%20montar%20o%20meu%20evento." target="_blank" rel="noopener">Montar meu cardápio no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="album">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Álbum</span>
+        <h2>Veja como é um evento Mauro BBQ.</h2>
+      </div>
+      <div class="chips" role="group" aria-label="Filtrar fotos">
+        <button type="button" class="chip" data-f="todas" aria-pressed="true">Todas</button>
+        <button type="button" class="chip" data-f="churrasco" aria-pressed="false">Churrasco e brasa</button>
+        <button type="button" class="chip" data-f="hamburguer" aria-pressed="false">Hambúrguer</button>
+        <button type="button" class="chip" data-f="frios" aria-pressed="false">Frios e petiscos</button>
+        <button type="button" class="chip" data-f="festas" aria-pressed="false">Festas e eventos</button>
+      </div>
+      <div class="album" id="album-grid">
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Carnes no giro sobre a brasa"><img src="album/f20.jpg" width="799" height="1200" loading="lazy" alt="Girador vermelho com carnes sobre a brasa e a placa da Mauro BBQ"></button><figcaption>Carnes no giro sobre a brasa</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Varal de carnes e frutas sobre a brasa"><img src="album/f05.jpg" width="675" height="1200" loading="lazy" alt="Varal com carnes, abacaxis, bananas e uvas pendurados sobre brasas"></button><figcaption>Varal de carnes e frutas sobre a brasa</figcaption></figure>
+<figure class="ph" data-cat="hamburguer"><button type="button" class="ph-btn" aria-label="Ampliar: Hambúrguer com queijo derretido"><img src="album/f01.jpg" width="675" height="1200" loading="lazy" alt="Hambúrguer cortado ao meio, com queijo derretido, segurado com luvas pretas"></button><figcaption>Hambúrguer com queijo derretido</figcaption></figure>
+<figure class="ph" data-cat="festas"><button type="button" class="ph-btn" aria-label="Ampliar: Bolo de casamento da mesa de doces"><img src="album/f09.jpg" width="675" height="1200" loading="lazy" alt="Bolo branco de três andares com flores e a palavra amor em arame"></button><figcaption>Bolo de casamento da mesa de doces</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Cortes de carne na grelha"><img src="album/f03.jpg" width="675" height="1200" loading="lazy" alt="Cortes de carne bovina crus sobre a grelha com brasa embaixo"></button><figcaption>Cortes de carne na grelha</figcaption></figure>
+<figure class="ph" data-cat="frios"><button type="button" class="ph-btn" aria-label="Ampliar: Tábua de frios"><img src="album/f07.jpg" width="675" height="1200" loading="lazy" alt="Tábua de madeira com queijos, frios, tomates, uvas e azeitonas"></button><figcaption>Tábua de frios</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Salmão sobre folha de bananeira"><img src="album/f13.jpg" width="675" height="1200" loading="lazy" alt="Filés de salmão com rodelas de limão sobre folha de bananeira, ao lado de brasa"></button><figcaption>Salmão sobre folha de bananeira</figcaption></figure>
+<figure class="ph" data-cat="hamburguer"><button type="button" class="ph-btn" aria-label="Ampliar: Hambúrguer no pão brioche"><img src="album/f02.jpg" width="675" height="1200" loading="lazy" alt="Hambúrguer no pão brioche servido em embalagem de papel kraft"></button><figcaption>Hambúrguer no pão brioche</figcaption></figure>
+<figure class="ph" data-cat="festas"><button type="button" class="ph-btn" aria-label="Ampliar: Mesa de doces decorada"><img src="album/f11.jpg" width="675" height="1200" loading="lazy" alt="Mesa decorada com flores, bolo e doces sobre móveis de madeira"></button><figcaption>Mesa de doces decorada</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Frango assado na gaiola"><img src="album/f12.jpg" width="900" height="1200" loading="lazy" alt="Frangos assados dentro de gaiolas de metal"></button><figcaption>Frango assado na gaiola</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Frutas e carnes no varal"><img src="album/f06.jpg" width="675" height="1200" loading="lazy" alt="Abacaxis, bananas e uvas pendurados junto de carnes"></button><figcaption>Frutas e carnes no varal</figcaption></figure>
+<figure class="ph" data-cat="frios"><button type="button" class="ph-btn" aria-label="Ampliar: Espetinhos de queijo, tomate e uva"><img src="album/f08.jpg" width="675" height="1200" loading="lazy" alt="Travessa com espetinhos de queijo, tomate-cereja e uvas"></button><figcaption>Espetinhos de queijo, tomate e uva</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Carne grelhada servida em frigideiras"><img src="album/f17.jpg" width="900" height="1200" loading="lazy" alt="Frigideiras individuais com carne grelhada e alho sobre pão"></button><figcaption>Carne grelhada servida em frigideiras</figcaption></figure>
+<figure class="ph" data-cat="festas"><button type="button" class="ph-btn" aria-label="Ampliar: Mauro na Expo Cruz"><img src="album/f18.jpg" width="675" height="1200" loading="lazy" alt="Mauro de braços levantados com sinal de joinha diante do letreiro Expo Cruz"></button><figcaption>Mauro na Expo Cruz</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Carne com batatas e molhos"><img src="album/f19.jpg" width="675" height="1200" loading="lazy" alt="Prato com carne grelhada fatiada, batatas e molhos ao fundo"></button><figcaption>Carne com batatas e molhos</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Frutas para assar"><img src="album/f04.jpg" width="675" height="1200" loading="lazy" alt="Uvas, bananas e abacaxis pendurados"></button><figcaption>Frutas para assar</figcaption></figure>
+<figure class="ph" data-cat="frios"><button type="button" class="ph-btn" aria-label="Ampliar: Detalhe da tábua de frios"><img src="album/f10.jpg" width="900" height="1200" loading="lazy" alt="Rosa de salame, tomates-cereja em um coco, uvas e queijos"></button><figcaption>Detalhe da tábua de frios</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Carnes e abacaxis no varal"><img src="album/f14.jpg" width="1200" height="800" loading="lazy" alt="Varal de ferro com carnes, abacaxis e espetinhos de legumes sobre a brasa"></button><figcaption>Carnes e abacaxis no varal</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Picanha fatiada com farofa"><img src="album/g01.jpg" width="675" height="1200" loading="lazy" alt="Picanha fatiada em uma tábua de madeira com farofa e limão, com a grelha ao fundo"></button><figcaption>Picanha fatiada com farofa</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Pão de alho com carne na tábua"><img src="album/g02.jpg" width="675" height="1200" loading="lazy" alt="Fatias de pão de alho com carne e tempero sobre tábua, com a brasa ao fundo"></button><figcaption>Pão de alho com carne na tábua</figcaption></figure>
+<figure class="ph" data-cat="festas"><button type="button" class="ph-btn" aria-label="Ampliar: Mesa de salgados e pães"><img src="album/g03.jpg" width="900" height="1200" loading="lazy" alt="Mesa com salgados e pães em pratos de vidro, enfeitada com vasos de flores vermelhas e buganvília"></button><figcaption>Mesa de salgados e pães</figcaption></figure>
+<figure class="ph" data-cat="festas"><button type="button" class="ph-btn" aria-label="Ampliar: Biscoitinhos de goiabada"><img src="album/g04.jpg" width="675" height="1200" loading="lazy" alt="Biscoitinhos em formato de coração recheados com goiabada ao redor de um vaso de flores"></button><figcaption>Biscoitinhos de goiabada</figcaption></figure>
+<figure class="ph" data-cat="frios"><button type="button" class="ph-btn" aria-label="Ampliar: Mesa de frios, frutas e castanhas"><img src="album/g05.jpg" width="670" height="1200" loading="lazy" alt="Mesa longa com frios, queijos, frutas, tomates e tigelas de castanhas e amêndoas"></button><figcaption>Mesa de frios, frutas e castanhas</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Varal de carnes à noite"><img src="album/g06.jpg" width="675" height="1200" loading="lazy" alt="Varal com abacaxis, espetinhos de pimenta e tomate e peças de carne penduradas"></button><figcaption>Varal de carnes à noite</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Varal sob o céu azul"><img src="album/g07.jpg" width="675" height="1200" loading="lazy" alt="Peças de carne penduradas em correntes, com abacaxis e espetinhos de legumes acima"></button><figcaption>Varal sob o céu azul</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Varal completo"><img src="album/g08.jpg" width="675" height="1200" loading="lazy" alt="Estrutura de varal com carnes, abacaxis e legumes, vista de frente"></button><figcaption>Varal completo</figcaption></figure>
+<figure class="ph" data-cat="churrasco"><button type="button" class="ph-btn" aria-label="Ampliar: Abacaxis e roda gigante"><img src="album/g09.jpg" width="675" height="1200" loading="lazy" alt="Abacaxis pendurados em primeiro plano e a roda gigante com carnes ao fundo"></button><figcaption>Abacaxis e roda gigante</figcaption></figure>
+<figure class="ph" data-cat="festas"><button type="button" class="ph-btn" aria-label="Ampliar: Mesa de café da manhã"><img src="album/g10.jpg" width="675" height="1200" loading="lazy" alt="Mesa com salgados, cestinhas de queijo, frutas em copinhos e suco de laranja"></button><figcaption>Mesa de café da manhã</figcaption></figure>
+<figure class="ph" data-cat="festas"><button type="button" class="ph-btn" aria-label="Ampliar: Suco e café para os convidados"><img src="album/g11.jpg" width="675" height="1200" loading="lazy" alt="Jarra de suco de laranja, garrafas de café e copos sobre bandeja de madeira"></button><figcaption>Suco e café para os convidados</figcaption></figure>
+      </div>
+      <p class="note">Toque em uma foto para ampliar.</p>
+    </div>
+  </section>
+
+  <section id="cidades">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Onde atendemos</span>
+        <h2>A gente vai até o seu evento.</h2>
+      </div>
+      <ul class="city-list">
+        <li>Brasil todo <small>todos os estados</small></li>
+        <li>Exterior <small>eventos fora do Brasil</small></li>
+      </ul>
+      <p class="note">Conte onde será o seu evento no WhatsApp e a gente monta a proposta.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Como funciona</span>
+        <h2>Do primeiro contato ao dia do evento.</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Você conta o que precisa</h3><p>Tipo de evento, cidade, data e número de convidados.</p></li>
+        <li><h3>Montamos a proposta</h3><p>Cardápio e valores combinados para o seu evento.</p></li>
+        <li><h3>Fechamos o evento</h3><p>Com tudo alinhado, reservamos a sua data.</p></li>
+        <li><h3>Cuidamos do dia</h3><p>Você recebe seus convidados. A comida é com a gente.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Pedidos e orçamentos</span>
+        <h2>Vamos fechar o seu evento?</h2>
+        <p style="color:var(--muted)">Preencha o formulário para pedir o seu orçamento ou fale com a gente por um dos contatos.</p>
+      </div>
+    </div>
+    <div class="wrap contact">
+      <div class="contact-col">
+        <h3 class="contact-h">Contatos</h3>
+        <div class="channels">
+          <div class="ch">
+            <span class="k">WhatsApp</span>
+            <a class="v" href="https://wa.me/5564981129564" target="_blank" rel="noopener">(64) 98112-9564</a>
+            <button class="copy" type="button" data-copy="(64) 98112-9564">Copiar</button>
+          </div>
+          <div class="ch">
+            <span class="k">Ligações</span>
+            <a class="v" href="tel:+5564992332289">(64) 99233-2289</a>
+            <button class="copy" type="button" data-copy="(64) 99233-2289">Copiar</button>
+          </div>
+          <div class="ch">
+            <span class="k">E-mail</span>
+            <a class="v" href="mailto:Maurocmibb@gmail.com">Maurocmibb@gmail.com</a>
+            <button class="copy" type="button" data-copy="Maurocmibb@gmail.com">Copiar</button>
+          </div>
+          <div class="ch">
+            <span class="k">Instagram</span>
+            <a class="v" href="https://www.instagram.com/mauro_bbq" target="_blank" rel="noopener">@mauro_bbq</a>
+            <button class="copy" type="button" data-copy="@mauro_bbq">Copiar</button>
+          </div>
+          <div class="ch">
+            <span class="k">Endereço</span>
+            <span class="v">Avenida Haide Evangelista da Rocha, 417, Santa Terezinha</span>
+            <button class="copy" type="button" data-copy="Avenida Haide Evangelista da Rocha, 417, Santa Terezinha">Copiar</button>
+          </div>
+        </div>
+      </div>
+
+      <form class="quote" id="quote" novalidate>
+        <div style="display:flex;align-items:center;gap:14px"><span class="logo-plate sm" style="border:1px solid var(--line)"><img src="logo.png" width="40" height="51" alt=""></span><h3>Peça seu orçamento</h3></div>
+        <div class="field">
+          <label for="nome">Seu nome</label>
+          <input id="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="tipo">Tipo de evento</label>
+            <select id="tipo">
+              <option>Aniversário</option>
+              <option>Casamento</option>
+              <option>Formatura</option>
+              <option>Evento corporativo</option>
+              <option>Churrasco em família</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cidade">Cidade ou país</label>
+            <input id="cidade" type="text" placeholder="Ex.: Goiânia ou Lisboa">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="data">Data do evento</label>
+            <input id="data" type="date">
+          </div>
+          <div class="field">
+            <label for="convidados">Convidados</label>
+            <input id="convidados" type="number" min="1" inputmode="numeric" placeholder="Ex.: 80">
+          </div>
+        </div>
+        <a class="btn btn-send" id="send" href="https://wa.me/5564981129564" target="_blank" rel="noopener">Abrir WhatsApp com a mensagem pronta</a>
+        <p class="note" style="margin:0">Ao tocar no botão, o WhatsApp abre com os dados acima. Você revisa e envia por lá.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="align-items:center">
+    <span style="display:inline-flex;align-items:center;gap:14px"><span class="logo-plate sm"><img src="logo.png" width="40" height="51" alt="Logo Mauro BBQ"></span><span><strong>Mauro BBQ e Eventos LTDA</strong><br>Eventos em todo o Brasil e no exterior</span></span>
+    <span>@mauro_bbq</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Fechar">Fechar</button>
+  <div class="lb-stage"><img id="lb-img" src="" alt=""></div>
+  <div class="lb-bar">
+    <button type="button" class="lb-btn" id="lb-prev" aria-label="Foto anterior">&larr;</button>
+    <span class="cap" id="lb-cap"></span>
+    <button type="button" class="lb-btn" id="lb-next" aria-label="Próxima foto">&rarr;</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById("quote");
+  var send = document.getElementById("send");
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function build() {
+    var nome = val("nome"), tipo = val("tipo"), cidade = val("cidade"), data = val("data"), conv = val("convidados");
+    var msg = "Olá, vim pelo site da Mauro BBQ e quero um orçamento.";
+    if (nome) msg += "\nNome: " + nome;
+    msg += "\nEvento: " + tipo;
+    if (cidade) msg += "\nLocal: " + cidade;
+    if (data) { var p = data.split("-"); msg += "\nData: " + p[2] + "/" + p[1] + "/" + p[0]; }
+    if (conv) msg += "\nConvidados: " + conv;
+    send.href = "https://wa.me/5564981129564?text=" + encodeURIComponent(msg);
+  }
+  form.addEventListener("input", build);
+  form.addEventListener("change", build);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  build();
+
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      var row = btn.closest(".ch").querySelector(".v");
+      function done() { btn.textContent = "Copiado"; setTimeout(function () { btn.textContent = "Copiar"; }, 1600); }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(row);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = "Selecionado"; setTimeout(function () { btn.textContent = "Copiar"; }, 1600);
+      }
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (err) { fallback(); }
+    });
+  });
+  /* Álbum */
+  var grid = document.getElementById("album-grid");
+  var figs = Array.prototype.slice.call(grid.querySelectorAll(".ph"));
+  document.querySelectorAll(".chip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      var f = c.getAttribute("data-f");
+      document.querySelectorAll(".chip").forEach(function (o) { o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
+      figs.forEach(function (fig) { fig.hidden = !(f === "todas" || fig.getAttribute("data-cat") === f); });
+    });
+  });
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
+  var cur = 0, opener = null;
+  function visible() { return figs.filter(function (f) { return !f.hidden; }); }
+  function show(i) {
+    var v = visible(); if (!v.length) return;
+    cur = (i + v.length) % v.length;
+    var im = v[cur].querySelector("img");
+    lbImg.src = im.getAttribute("src"); lbImg.alt = im.alt;
+    lbCap.textContent = v[cur].querySelector("figcaption").textContent + "  (" + (cur + 1) + "/" + v.length + ")";
+  }
+  function openLb(fig) {
+    opener = fig.querySelector("button");
+    show(visible().indexOf(fig)); lb.hidden = false; document.getElementById("lb-close").focus();
+  }
+  function closeLb() { lb.hidden = true; lbImg.src = ""; if (opener) opener.focus(); }
+  figs.forEach(function (fig) { fig.querySelector("button").addEventListener("click", function () { openLb(fig); }); });
+  document.getElementById("lb-close").addEventListener("click", closeLb);
+  document.getElementById("lb-prev").addEventListener("click", function () { show(cur - 1); });
+  document.getElementById("lb-next").addEventListener("click", function () { show(cur + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb-stage")) closeLb(); });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeLb();
+    else if (e.key === "ArrowLeft") show(cur - 1);
+    else if (e.key === "ArrowRight") show(cur + 1);
+  });
+})();
+</script>
+</body>
+</html>

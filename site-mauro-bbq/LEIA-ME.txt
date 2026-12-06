@@ -1,0 +1,26 @@
+SITE MAURO BBQ E EVENTOS - COMO COLOCAR NO AR
+
+Esta pasta e o site completo. O arquivo principal e o index.html.
+Nao mude os nomes de index.html, logo.png e da pasta album.
+
+OPCAO 1 - GRATIS, COM ENDERECO PROPRIO DO SERVICO (mais simples)
+1. Acesse app.netlify.com/drop (ou pages.cloudflare.com).
+2. Crie uma conta gratuita.
+3. Arraste esta pasta descompactada para a area de upload.
+4. O servico gera um link como https://nome-aleatorio.netlify.app.
+   Nas configuracoes voce pode trocar o nome do link.
+
+OPCAO 2 - DOMINIO PROPRIO (ex.: maurobbq.com.br)
+1. Registre o dominio em registro.br (um .com.br custa cerca de R$ 40 por ano).
+2. Escolha a hospedagem: a opcao gratuita acima, ou uma hospedagem
+   brasileira paga (Hostinger, Locaweb, HostGator, entre outras).
+3. Na hospedagem, envie o conteudo desta pasta para a pasta public_html
+   (ou use o gerenciador de arquivos / FTP do painel).
+4. Aponte o dominio para a hospedagem. O painel da hospedagem mostra
+   exatamente quais DNS ou servidores de nomes colocar no Registro.br.
+5. Ative o certificado SSL (HTTPS). A maioria das hospedagens faz isso
+   com um clique.
+
+PARA ATUALIZAR O SITE
+Volte a conversa com o Claude, peca a mudanca e envie de novo a pasta
+atualizada para a hospedagem, substituindo os arquivos antigos.
